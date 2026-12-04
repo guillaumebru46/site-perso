@@ -1,0 +1,59 @@
+/* Finitions de forme : en-tête, réassurance, calculateur, portrait, FAQ, final, pied de page, bouton mobile */
+/* 1. En-tête : vrai bouton + fixe au scroll */
+body:not(.flow) header{position:fixed;transition:background .3s,backdrop-filter .3s}
+header.scrolled{background:#0c0c0dd9;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+header.scrolled .nav{border-color:transparent;padding-block:12px}
+.nav{transition:padding .3s}
+.navcta{border:1px solid #f2d19699;color:var(--gold);border-radius:100px;padding:9px 20px;font-size:.88rem;font-weight:600;transition:.2s}
+.navcta:hover{background:var(--gold);color:#151310}
+/* 2. Réassurance lisible */
+.checks{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:8px 20px}
+.checks li{display:flex;align-items:center;gap:6px}
+.checks svg{width:16px;height:16px;color:var(--gold);stroke-width:2.2}
+/* 3. Calculateur : curseur + équivalence */
+#range{-webkit-appearance:none;appearance:none;width:100%;height:4px;border-radius:4px;margin:2px 0 14px;padding:0;border:0;
+ background:linear-gradient(90deg,#80591e var(--p,16%),#e4dccd var(--p,16%))}
+#range::-webkit-slider-thumb{-webkit-appearance:none;width:22px;height:22px;border-radius:50%;background:#fff;border:2px solid #80591e;box-shadow:0 2px 8px #0003;cursor:grab}
+#range::-moz-range-thumb{width:22px;height:22px;border-radius:50%;background:#fff;border:2px solid #80591e}
+.fields label:last-child{align-self:start}
+.equiv{margin:-6px 0 14px;padding:12px 16px;border-radius:12px;background:#f5efe2;color:#3b352c;font-size:.95rem}
+.equiv b{color:#80591e}
+/* 4. Portrait étalonné sur la palette + cadre doré */
+.portrait{overflow:visible}
+.portrait img{border-radius:inherit;filter:saturate(.72) sepia(.22) contrast(1.06) brightness(.93)}
+.portrait:before{content:"";position:absolute;inset:-14px 14px 14px -14px;border:1px solid #f2d19666;border-radius:inherit;z-index:-1}
+.portrait span{border-radius:0 0 10px 10px}
+/* 5. FAQ numérotée */
+.faqnum>div{counter-reset:q}
+.faqnum summary{justify-content:flex-start;align-items:baseline;transition:color .2s}
+.faqnum summary:before{counter-increment:q;content:"0" counter(q);font:italic 1.25rem C,Georgia,serif;color:var(--gold);min-width:34px}
+.faqnum summary:after{margin-left:auto}
+.faqnum summary:hover{color:var(--gold)}
+.faqnum details p{padding-left:52px}
+/* 6. Final en écho au hero */
+.closing-img{position:relative;isolation:isolate;overflow:hidden;padding-block:clamp(90px,12vw,160px)!important;background:none}
+.closing-img .bgimg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;filter:saturate(.8)}
+.closing-img:before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(ellipse at center,#0c0c0db0,#0c0c0df2 70%),linear-gradient(var(--bg),transparent 30%,transparent 70%,var(--bg))}
+/* 7. Pied de page structuré */
+.foot{display:flex;justify-content:space-between;align-items:center;gap:20px;padding:26px 0 18px;border-bottom:1px solid var(--line);margin-bottom:8px;flex-wrap:wrap}
+.fbrand{display:flex;align-items:center;gap:10px;text-decoration:none;font:1.2rem C,Georgia,serif;color:#fffaf0}
+.fbrand img{width:28px}
+.foot nav{display:flex;gap:24px;align-items:center}
+.foot nav a{text-decoration:none;color:var(--dim)}.foot nav a:hover{color:var(--gold)}
+footer{border-top:none!important}
+/* 8. Bouton collant mobile */
+.stickycta{display:none}
+@media(max-width:720px){
+ .navcta{padding:7px 14px;font-size:.8rem}
+ .place{display:none}
+ .checks{justify-content:center;gap:4px 12px;font-size:.74rem}.checks svg{width:13px;height:13px}
+ .stickycta{display:block;position:fixed;left:0;right:0;bottom:0;z-index:5;padding:12px 5.5% calc(12px + env(safe-area-inset-bottom));
+  background:linear-gradient(transparent,#0c0c0df5 35%);transform:translateY(110%);transition:transform .35s}
+ .stickycta.on{transform:none}
+ .stickycta .btn{width:100%}
+ .portrait:before{inset:-10px 10px 10px -10px}
+ .faqnum details p{padding-left:34px}.faqnum summary:before{min-width:30px;font-size:1.1rem}
+ .foot{flex-direction:column;align-items:flex-start}
+ body:not(.flow) footer{padding-bottom:110px}
+}
+
