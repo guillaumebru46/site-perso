@@ -41,6 +41,8 @@ function local(){try{localStorage.setItem(key,JSON.stringify(d));stored=true}cat
 async function sync(){
  clearTimeout(timer);
  const rev=d.rev;if(!rev)return;
+ // Rien ne part vers Notion tant que prénom, nom et téléphone ne sont pas valides.
+ if(!validID()){if(d.rev===rev){$("status").textContent=stored?"Brouillon conservé sur cet appareil.":"";$("retry").hidden=true}return}
  try{
  const res=await fetch("https://guillaume-bru-mon-projet.guillaume-bru46.chatgpt.site/draft",{credentials:"omit",method:"POST",headers:{"Content-Type":"text/plain"},body:JSON.stringify(d),keepalive:true});
  if(!res.ok)throw Error();
