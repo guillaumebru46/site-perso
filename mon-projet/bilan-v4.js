@@ -212,9 +212,9 @@ const firstLabels=Array.from(document.querySelectorAll('[data-start]'),b=>[b,b.i
 function refreshLabels(){
  for(const [b,s] of firstLabels){
   const mini=b.classList.contains('navbtn');
-  b.innerHTML=inProgress||complete?(mini?'':svg('compass'))+(complete?(mini?'Mon bilan':'Revoir mon bilan'):(mini?'Reprendre':'Reprendre mon bilan')):s;
+  b.innerHTML=inProgress||complete?(mini?'':svg('compass'))+(complete?(mini?'La suite':'Suite du bilan'):(mini?'Reprendre':'Reprendre mon bilan')):s;
  }
- $('filmStart').textContent=complete?'Revoir mon bilan':inProgress?'Reprendre mon bilan':'Faire mon bilan personnalisé';
+ $('filmStart').textContent=complete?'Suite du bilan':inProgress?'Reprendre mon bilan':'Faire mon bilan personnalisé';
 }
 function show(screen){
  cancelNext();mode=screen;
@@ -223,6 +223,7 @@ function show(screen){
 }
 function home(top=false){
  const prev=mode;
+ if(mode==='results'&&!a.sample){$('report').innerHTML='';$('actions').innerHTML=''}
  if(exampleContext){
   ({a,step,inProgress,complete,contact,remembered}=exampleContext);
   exampleContext=null;
@@ -233,7 +234,7 @@ function home(top=false){
 $('quit').onclick=()=>home();$('home').onclick=()=>home(true);
 function start(fromCalc){
  originScroll=window.scrollY;
- if(fromCalc)rateChosen=true;
+ if(fromCalc){rateChosen=true;emailDraft=null;submission=null}
  if(fromCalc||(!inProgress&&!complete)){
   a.goal=amountOf($('amount').value)||500;
   const info=getRate();
@@ -306,9 +307,9 @@ function draw(){
  $('qTitle').textContent=title;$('qNote').textContent=tip;
  $('step').textContent='Question '+(step+1)+' sur 6';$('bar').style.width=(step+1)/6*100+'%';
  $('sideTitle').innerHTML=big;$('sideText').textContent=side;
- $('sideNote').innerHTML=step>0?svg('compass')+'<span>'+esc(projectText())+(step>1?'<br><strong>'+eur(a.goal)+' par mois</strong>':'')+'</span>':svg('clock')+'<span>6 questions · Bilan immédiat<br>Aucune coordonnée demandée pour le consulter.</span>';
+ $('sideNote').innerHTML=step>0?svg('compass')+'<span>'+esc(projectText())+(step>1?'<br><strong>'+eur(a.goal)+' par mois</strong>':'')+'</span>':svg('clock')+'<span>6 questions · Bilan par e-mail<br>Ton prénom et ton e-mail à la fin.</span>';
  $('back').textContent=step?'Retour':'Accueil';
- $('next').textContent=step===5?'Voir mon bilan':'Continuer';
+ $('next').textContent=step===5?'Passer à l’envoi':'Continuer';
  if(step===1)askGoal();else list([projects,[],pain,avail,openness,timing][step],['p','','pain','time','ready','when'][step]);
  validate();moveTop();$('qTitle').focus({preventScroll:true});
 }
@@ -337,6 +338,13 @@ function outcome(){
 }
 function result(){
  complete=true;inProgress=false;show('results');remember();
+ $('more').hidden=$('printReport').hidden=!a.sample;
+ $('more').open=false;
+ $('deep').innerHTML='';
+ $('backHome').onclick=()=>home(true);
+ $('restart').textContent=a.sample?'Quitter l’exemple':'Refaire le bilan';
+ $('restart').onclick=()=>{if(a.sample)return home();reset();start(false)};
+ if(!a.sample)return emailDraft?confirmation():offerReport();
  const o=outcome(),row=(t,v)=>'<div class="row"><strong>'+t+'</strong><span>'+esc(v)+'</span></div>';
  const weekly=['Moins de 2 h','2 à 5 h','5 à 10 h','Plus de 10 h','À préciser'][a.time];
  const active=a.ready!==4;
@@ -348,38 +356,19 @@ function result(){
  row('Ton projet',summary+(a.p.length>1?' + '+(a.p.length-1)+' autre'+(a.p.length>2?'s':''):''))+
  row('Par semaine',weekly)+row('Pour démarrer',timing[a.when])+
  '<p class="fine">Ces montants illustrent ton objectif. Aucun revenu n’est garanti.</p>';
- if(!a.sample){
-  $('report').innerHTML+='<button type="button" id="emailCopy" hidden class="cta outline">Recevoir mon bilan par e-mail</button>';
-  showEmailOption();
- }
  $('deep').innerHTML=row(a.p.length>1?'Tes projets':'Ton projet',projectText())+row('Ce que tu veux éviter',pain[a.pain]+(a.note.trim()?' · '+a.note.trim():''))+
  row('Ton temps',avail[a.time]+[' par semaine',' par semaine, soit environ 9 à 22 h par mois',' par semaine, soit environ 22 à 43 h par mois',' par semaine, soit plus de 43 h par mois',''][a.time])+
  row('Ton approche',openness[a.ready])+reportHours(a.goal,a.comparison)+
  '<div class="advice"><h3>'+o.heading+'</h3><p>'+o.timeNote+'</p><p>'+o.action+'</p></div>'+
  (remembered&&!a.sample?'<p class="fine">Bilan restauré. Les précisions écrites et les données de salaire ne sont pas conservées lors du rechargement.</p>':'');
  $('more').open=false;
- const book='<button data-channel="book" class="cta '+(o.direct?'':'outline')+'">'+svg('calendar')+'Choisir mon rendez-vous</button><p class="descr">45 min sur Zoom · Gratuit et sans engagement</p>';
- const wa='<button data-channel="wa" class="cta '+(o.direct||!active?'outline':'')+'">'+svg('chat')+(active?'En parler sur WhatsApp':'Poser une question sur WhatsApp')+'</button><p class="descr">Je te réponds personnellement.</p>';
- const text=o.direct?'Avec '+weekly.toLowerCase()+' par semaine, on peut préparer ton démarrage ensemble. On verra comment trouver tes premiers clients et quels frais prévoir.':
- !active?'Tu cherches un revenu automatique. Ici, il faut trouver et accompagner des clients. Tu peux simplement garder ton bilan.':
- a.ready===3?'Tu veux d’abord comprendre les frais et les commissions. On peut en parler avant que tu décides.':
- a.time===4||a.time===0?'On peut regarder ensemble s’il y a une place pour ton projet dans ton agenda.':
- a.ready===2?'Je peux te montrer un exemple concret, avec un particulier ou un professionnel.':
- 'Dis-moi ce qui te fait hésiter. Je te dirai comment je m’organiserais à ta place.';
- $('actions').innerHTML='<div class="who"><div class="avatar"><img id="answerPhoto" alt=""></div><div><strong>Guillaume Bru</strong><span>Ton interlocuteur</span></div></div>'+
- '<h2>'+(o.direct?'Préparons <em>ta première semaine.</em>':!active?'Ce que ça <em>demande.</em>':'On en parle <em>ensemble&nbsp;?</em>')+'</h2><p>'+text+'</p>'+
- (o.direct?book+wa:wa+book);
  if(a.sample){
   $('edit').hidden=true;
-  $('actions').innerHTML='<div class="who"><div class="avatar"><img id="answerPhoto" alt=""></div><div><strong>Guillaume Bru</strong></div></div><h2>Et pour <em>ton projet&nbsp;?</em></h2><p>Voici un exemple. Réponds aux six questions pour obtenir ton bilan et choisir la suite.</p><button id="doMine" class="cta">'+(exampleContext.complete?'Revoir mon bilan':exampleContext.inProgress?'Reprendre mon bilan':'Faire mon bilan personnalisé')+'</button>';
+  $('actions').innerHTML='<div class="who"><div class="avatar"><img id="answerPhoto" alt=""></div><div><strong>Guillaume Bru</strong></div></div><h2>Et pour <em>ton projet&nbsp;?</em></h2><p>Voici un exemple. Réponds aux six questions pour obtenir ton bilan et choisir la suite.</p><button id="doMine" class="cta">'+(exampleContext.complete?'Suite du bilan':exampleContext.inProgress?'Reprendre mon bilan':'Faire mon bilan personnalisé')+'</button>';
   $('doMine').onclick=()=>{home();start(false)}
  }
  $('answerPhoto').src=$('portrait').src;
- $('edit').onclick=()=>{complete=false;inProgress=true;step=0;show('quiz');draw()};
- $('printReport').onclick=()=>window.print();$('backHome').onclick=()=>home(true);
- $('restart').textContent=a.sample?'Quitter l’exemple':'Refaire le bilan';
- $('restart').onclick=()=>{if(a.sample)return home();reset();start(false)};
- $('actions').querySelectorAll('[data-channel]').forEach(n=>n.onclick=()=>beginContact(n.dataset.channel));
+ $('printReport').onclick=()=>window.print();
  $('resultTitle').focus({preventScroll:true});moveTop()
 }
 let closedBeforePrint;
@@ -414,52 +403,65 @@ const draftURL='https://guillaume-bru-mon-projet.guillaume-bru46.chatgpt.site/dr
 const whatsappURL='https://wa.me/33670026814?text=';
 let emailDraft=null;
 const reportURL=draftURL.replace('/draft','/report');
-async function showEmailOption(){
- const button=$('emailCopy');
- if(!button||a.sample)return;
- try{
-  const res=await fetch(reportURL,{credentials:'omit',referrerPolicy:'strict-origin'});
-  if(res.ok&&(await res.json()).enabled){
-   button.hidden=false;
-   button.onclick=offerReport;
-  }
- }catch{} // Le bilan reste consultable hors ligne.
+function confirmation(){
+ const o=outcome(),active=a.ready!==4;
+ const book='<button data-channel="book" class="cta '+(o.direct?'':'outline')+'">'+svg('calendar')+'Choisir mon rendez-vous</button><p class="descr">45 min sur Zoom · Gratuit et sans engagement</p>';
+ const wa='<button data-channel="wa" class="cta '+(o.direct||!active?'outline':'')+'">'+svg('chat')+(active?'En parler sur WhatsApp':'Poser une question sur WhatsApp')+'</button><p class="descr">Je te réponds personnellement.</p>';
+
+ $('report').innerHTML='<div class="kicker">Envoi confirmé</div><h2 tabindex="-1" id="resultTitle">Ton bilan est <em>en route.</em></h2>'+
+ '<p>Regarde ta boîte mail. Si tu ne vois rien d’ici quelques minutes, vérifie tes courriers indésirables.</p>'+
+ '<button class="link" id="correctEmail">Je me suis trompé d’adresse</button>';
+ $('correctEmail').onclick=()=>{emailDraft=null;submission=null;offerReport()};
+ $('actions').innerHTML='<div class="who"><div class="avatar"><img id="answerPhoto" alt=""></div><div><strong>Guillaume Bru</strong></div></div>'+
+ '<h2>On en parle <em>ensemble&nbsp;?</em></h2><p>Tu peux prendre le temps de lire ton bilan ou me poser tes questions dès maintenant.</p>'+(o.direct?book+wa:wa+book);
+ $('answerPhoto').src=$('portrait').src;
+ $('actions').querySelectorAll('[data-channel]').forEach(n=>n.onclick=()=>beginContact(n.dataset.channel));
+ $('resultTitle').focus({preventScroll:true});moveTop();
 }
 function offerReport(){
  const current=a;
- panel('Garde une copie <em>de ton bilan.</em>',
- '<p class="helper">Tu recevras ton objectif, tes six réponses et une piste pour avancer. Ton salaire, ton taux horaire et tes précisions libres restent sur cet appareil.</p>'+
- '<form id="mailForm"><label class="field">Prénom<input id="mailFirst" required maxlength="45" autocomplete="given-name"></label>'+
- '<label class="field">Adresse e-mail<input id="mailAddress" type="email" required autocomplete="email" maxlength="254"></label>'+
- '<p class="fine">Guillaume enregistre ton prénom, ton adresse et tes choix pour gérer ta demande. Brevo envoie ton bilan. Aucun abonnement ni rappel automatique.</p>'+
- '<p id="mailStatus" role="status" class="helper"></p><button id="mailSend" class="cta dark">Recevoir mon bilan</button><button type="button" class="link" id="exit">Revenir à mon bilan</button></form>');
+ $('actions').innerHTML='<h2>Dans ton <em>bilan</em></h2><p>Ton objectif sur un mois, un an et cinq ans, le temps dont tu disposes et une première piste adaptée à tes réponses.</p><p>Gratuit et sans obligation de rendez-vous.</p>';
+ $('report').innerHTML='<div class="rheading"><div class="kicker">6 réponses sur 6</div><button class="link" id="edit">Modifier</button></div>'+
+ '<h2 tabindex="-1" id="resultTitle">Où veux-tu recevoir <em>ton bilan&nbsp;?</em></h2>'+
+ '<form id="mailForm"><label class="field">Ton prénom<input id="mailFirst" required maxlength="45" autocomplete="given-name"></label>'+
+ '<label class="field">Ton adresse e-mail<input id="mailAddress" type="email" required autocomplete="email" maxlength="254"></label>'+
+ '<p id="mailStatus" role="status" class="helper"></p><button id="mailSend" type="submit" class="cta dark" style="width:100%">Recevoir mon bilan par e-mail</button>'+
+ '<p class="fine">Guillaume enregistre ton prénom, ton e-mail et tes réponses sélectionnées pour t’envoyer ton bilan via Brevo. Ton salaire et tes notes libres restent privés. Aucune inscription à une newsletter.</p></form>';
+ $('resultTitle').focus({preventScroll:true});moveTop();
+ $('edit').onclick=()=>{complete=false;inProgress=true;step=0;show('quiz');draw()};
  const send=$('mailSend'),status=$('mailStatus');
  $('mailForm').onsubmit=async e=>{
   e.preventDefault();if(send.disabled)return;
   const first=$('mailFirst').value.trim(),email=$('mailAddress').value.trim();
   if(!first||!email){status.textContent='Vérifie ton prénom et ton adresse.';return}
-  send.disabled=true;status.textContent='Envoi en cours…';
+  send.disabled=true;$('edit').disabled=true;
+  $('mailFirst').readOnly=$('mailAddress').readOnly=true;status.textContent='Envoi en cours…';
   const {p,goal,pain,time,ready,when}=current;
   try{
    const res=await fetch(reportURL,{method:'POST',credentials:'omit',headers:{'Content-Type':'text/plain'},referrerPolicy:'strict-origin',body:JSON.stringify({first,email,p,goal,pain,time,ready,when}),signal:AbortSignal.timeout(14000)});
    if(res.status===201){
     const data=await res.json();
-    if(current===a&&data.id)emailDraft={id:data.id,first};
-    status.textContent='Envoi accepté. Pense à vérifier tes courriers indésirables.';
-    send.hidden=true;return
+    if(current===a&&$('mailSend')===send&&complete){
+     emailDraft={id:data.id||null,first};
+     if(mode==='results')confirmation();
+    }
+    return
    }
-   status.textContent=res.status===400?'Vérifie ton prénom et ton adresse e-mail.':res.status===429?'Limite d’envoi atteinte. Vérifie ta boîte mail avant de réessayer plus tard.':'Envoi indisponible. Tu peux toujours consulter ou imprimer ton bilan.';
+   status.textContent=res.status===400?'Vérifie ton prénom et ton adresse e-mail.':res.status===429?'Limite d’envoi atteinte. Vérifie ta boîte mail avant de réessayer plus tard.':'Envoi indisponible pour le moment. Tes réponses sont conservées dans cet onglet. Réessaie dans quelques minutes.';
   }catch{status.textContent='Envoi non confirmé. Vérifie ta boîte mail avant de réessayer.'}
-  send.disabled=false;
+  if($('mailSend')===send){
+   send.disabled=false;$('edit').disabled=false;
+   $('mailFirst').readOnly=$('mailAddress').readOnly=false;
+  }
  };
 }
 let submission=null;
 function payloadForContact(c,wa){
  const identity=[c.first,c.last,c.tel.replace(/[ ().-]/g,'')].join('\n');
  if(!submission||submission.identity!==identity){
-  const same=emailDraft&&emailDraft.first===c.first;
+  const same=emailDraft?.id&&emailDraft.first===c.first;
   submission={identity,id:same?emailDraft.id:crypto.randomUUID(),rev:same?1:0,opened:false,calendar:false};
-  emailDraft=null;
+  if(emailDraft)emailDraft.id=null;
  }
  if(wa)submission.opened=true;
  else submission.calendar=true;
@@ -488,13 +490,13 @@ function forwardContact(wa){
   window.open(dest,'_blank','noopener,noreferrer');
   panel('À toi <em>d’envoyer ton message.</em>',
     '<p>Confirme l’envoi dans WhatsApp pour que je reçoive ton message.</p>'+
-    '<a class="cta dark" target="_blank" rel="noopener noreferrer" id="openWa">'+svg('chat')+'Ouvrir WhatsApp</a>'+status+'<button class="link" id="exit">Retrouver mon bilan</button>');
+    '<a class="cta dark" target="_blank" rel="noopener noreferrer" id="openWa">'+svg('chat')+'Ouvrir WhatsApp</a>'+status+'<button class="link" id="exit">Retour</button>');
   $('openWa').href=dest
  }else if(window.matchMedia?.('(max-width: 899px)').matches){
   window.open(dest,'_blank','noopener,noreferrer');
   panel('Choisis <em>ton créneau.</em>',
-    '<p>Ton bilan reste ici. Choisis ton créneau de 45 minutes sur Zoom et confirme ta réservation dans Calendly.</p>'+
-    '<a class="cta dark" target="_blank" rel="noopener noreferrer" id="openBooking">'+svg('calendar')+'Ouvrir Calendly</a>'+status+'<button class="link" id="exit">Retrouver mon bilan</button>');
+    '<p>Choisis ton créneau de 45 minutes sur Zoom et confirme ta réservation dans Calendly.</p>'+
+    '<a class="cta dark" target="_blank" rel="noopener noreferrer" id="openBooking">'+svg('calendar')+'Ouvrir Calendly</a>'+status+'<button class="link" id="exit">Retour</button>');
   $('openBooking').href=dest
  }else{
   modal.classList.add('calendarBox');
@@ -502,7 +504,7 @@ function forwardContact(wa){
    '<p>45 min sur Zoom avec Guillaume. Termine la réservation dans Calendly pour recevoir ta confirmation.</p>'+
    '<div class="externalBooking"><a class="link" href="'+bookingURL+'" target="_blank" rel="noopener noreferrer">Ouvrir Calendly dans un autre onglet</a></div>'+
    '<iframe id="bookingFrame" title="Choisir le jour et l’heure sur Calendly" referrerpolicy="strict-origin-when-cross-origin"></iframe>'+status+
-   '<button class="link" id="exit">Retrouver mon bilan</button>');
+   '<button class="link" id="exit">Retour</button>');
   const booking=new URL(dest);
   booking.searchParams.set('embed_domain',location.hostname);
   booking.searchParams.set('embed_type','Inline');
@@ -525,7 +527,7 @@ function forwardContact(wa){
  retry.onclick=transmit;transmit()
 }
 function beginContact(c){
- if(mode!=='results'||a.sample||!complete||!['wa','book'].includes(c))return;
+ if(mode!=='results'||a.sample||!complete||!emailDraft||!['wa','book'].includes(c))return;
  const wa=c==='wa';
  contact={};
  modal.classList.remove('calendarBox');
@@ -535,7 +537,7 @@ function beginContact(c){
  '<label class="field">Téléphone WhatsApp<input id="tel" type="tel" required maxlength="23" placeholder="Ton numéro avec indicatif si besoin" autocomplete="tel"></label>'+
  (wa?'<label class="field">Ton message WhatsApp <small>(modifiable)</small><textarea class="text msg" id="message" rows="5" required maxlength="1600"></textarea></label>':'')+
  '<label class="allow"><input type="checkbox" id="opt"><span>J’autorise Guillaume à me recontacter sur WhatsApp à propos de ce projet. <small>Facultatif.</small></span></label>'+
- '<button class="cta dark" id="send" type="submit">'+(wa?svg('chat')+'Continuer sur WhatsApp':'Voir les créneaux sur Calendly')+'</button><button type="button" class="link" id="exit">Garder uniquement mon bilan</button></form>');
+ '<button class="cta dark" id="send" type="submit">'+(wa?svg('chat')+'Continuer sur WhatsApp':'Voir les créneaux sur Calendly')+'</button><button type="button" class="link" id="exit">Fermer</button></form>');
  if(emailDraft)$('first').value=emailDraft.first;
  let edited=false;
  const fitMessage=()=>{const el=$('message');el.style.height='auto';el.style.height=Math.min(250,el.scrollHeight+3)+'px'};
