@@ -1,68 +1,266 @@
-<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="canonical" href="https://guillaumebru.com/mon-projet/"><meta name="description" content="Combien te faudrait-il en plus chaque mois pour financer ton projet ? Fais le calcul gratuitement et obtiens ton bilan en 3 questions."><meta name="theme-color" content="#0c0c0d">
-<meta property="og:title" content="Tu gardes ton salaire. Et si tes projets avançaient aussi ?">
-<meta property="og:description" content="Combien te faudrait-il en plus chaque mois pour financer ton projet ? Fais le calcul gratuitement et obtiens ton bilan en 3 questions.">
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#101414">
+<link rel="canonical" href="https://guillaumebru.com/mon-projet/">
+<meta name="description" content="Quel complément de revenu ferait la différence pour toi ? Chiffre ton objectif et fais ton bilan gratuit en 6 questions avec Guillaume Bru.">
+<meta property="og:title" content="Et si ton salaire n’était plus ta seule source de revenus ?">
+<meta property="og:description" content="Fais ton bilan gratuit en 6 questions et découvre si une activité dans le voyage peut s’intégrer à ta semaine.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Guillaume Bru">
 <meta property="og:locale" content="fr_FR">
 <meta property="og:url" content="https://guillaumebru.com/mon-projet/">
-<meta property="og:image" content="https://guillaumebru.com/mon-projet/og-card.jpg?v=2">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Tu gardes ton salaire. Et si tes projets avançaient aussi ? Ton bilan gratuit en 3 questions.">
-<meta name="twitter:card" content="summary_large_image"><title>Complément de revenu sans quitter ton emploi | Guillaume Bru</title>
-<link rel="icon" href="/mon-projet/monogramme-gb.svg"><link rel="stylesheet" href="/mon-projet/style.css"><link rel="stylesheet" href="/mon-projet/finitions.css"></head><body>
-<svg style="display:none" xmlns="http://www.w3.org/2000/svg"><symbol id="pin" viewBox="0 0 24 24"><path d="M12 22s8-9 8-14a8 8 0 0 0-16 0c0 5 8 14 8 14Z"/><circle cx="12" cy="8" r="3"/></symbol><symbol id="star" viewBox="0 0 24 24"><path d="M12 2Q12 12 22 12Q12 12 12 22Q12 12 2 12Q12 12 12 2Z"/></symbol><symbol id="bubble" viewBox="0 0 24 24"><path d="M3 21l1-6a9 9 0 1 1 5 5Z"/><path d="M8 11h8"/></symbol><symbol id="check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol><symbol id="ig" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".6"/></symbol><symbol id="play" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M10 8.5v7l5.5-3.5Z" fill="currentColor"/></symbol><symbol id="calendar" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 2v6m8-6v6M3 11h18"/></symbol></svg>
-<header><div class="wrap nav"><button id="home" aria-label="Guillaume Bru, accueil"><img src="/mon-projet/monogramme-gb.svg" alt="">Guillaume Bru</button><button class="navcta" data-start>Bilan gratuit</button></div></header>
+<meta property="og:image" content="https://guillaumebru.com/assets/og-card.jpg?v=2">
+<meta property="og:image:alt" content="Guillaume Bru, entrepreneur dans le voyage">
+<meta name="twitter:card" content="summary_large_image">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; form-action 'none'; base-uri 'none'; connect-src https://guillaume-bru-mon-projet.guillaume-bru46.chatgpt.site/draft; frame-src https://www.youtube-nocookie.com https://calendly.com">
+<title>Complément de revenu sans quitter ton emploi | Guillaume Bru</title>
+<link rel="icon" href="/mon-projet/monogramme-gb.svg">
+<link rel="stylesheet" href="/mon-projet/bilan-v4.css">
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" style="position:absolute" aria-hidden="true">
+<symbol id="compass" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.4"/><path d="m16.7 7.3-3.1 6.3-6.3 3.1 3.1-6.3zM10.4 10.4l3.2 3.2"/></symbol>
+<symbol id="check" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></symbol>
+<symbol id="pin" viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.8"/></symbol>
+<symbol id="calc" viewBox="0 0 24 24"><rect x="4" y="2" width="16" height="20" rx="3"/><path d="M8 7h8M8 12h.2M12 12h.2M16 12h.2M8 17h.2M12 17h.2M16 17h.2" stroke-width="1.9"/></symbol>
+<symbol id="plane" viewBox="0 0 24 24"><path d="m21 3c-1.6-1.6-3.7.1-5.3 1.8l-3.3 3.5L4 6.4 2 8.5l7.2 4.1-3.5 4.6-3-.1-1 1.1 4.2 1.9 1.9 3.1 1-1.1-.4-3 4.5-3.8 4.8 6.4 1.8-2.1-2.4-8.3 3.1-3.5C21.7 6.1 22.4 4.4 21 3Z"/></symbol>
+<symbol id="house" viewBox="0 0 24 24"><path d="m2 11 10-8 10 8M5 9v12h14V9M10 21v-7h4v7"/></symbol>
+<symbol id="fund" viewBox="0 0 24 24"><ellipse cx="9" cy="7" rx="6.8" ry="3"/><path d="M2.2 7v9c0 2 3 3 6.8 3M2.2 11c0 1.5 3 3 6.8 3m6.8-7v2"/><circle cx="16.5" cy="15.5" r="5.3"/></symbol>
+<symbol id="leaf" viewBox="0 0 24 24"><path d="M5 18C-2 2 16 7 21 2c1 10-3 19-16 16ZM3 22c3-7 9-9 13-13"/></symbol>
+<symbol id="heart" viewBox="0 0 24 24"><path d="M20.7 5.2c-2.8-2.8-6.4-2-8.7.8-2.3-2.8-5.9-3.6-8.7-.8C-1 9.5 4.3 15.2 12 21c7.7-5.8 13-11.5 8.7-15.8Z"/></symbol>
+<symbol id="case" viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M8 7V4h8v3M2 12c5 3 15 3 20 0M12 13v3"/></symbol>
+<symbol id="pen" viewBox="0 0 24 24"><path d="m3 17 13-13q2-2 4 0t0 4L7 21l-5 1ZM14 6l4 4"/></symbol>
+<symbol id="chat" viewBox="0 0 24 24"><path d="M4.1 17.5A10 10 0 1 1 9 21.3L2 22zM7 10h10M7 14h6"/></symbol>
+<symbol id="calendar" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7.5 3v4m9-4v4M3 10h18m-13 5 3 3 5-5"/></symbol>
+<symbol id="x" viewBox="0 0 24 24"><path d="m5 5 14 14m0-14L5 19"/></symbol>
+<symbol id="clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M12 6v6l4 2"/></symbol>
+<symbol id="sun" viewBox="0 0 24 24"><path d="M2 17h20M6 17a6 6 0 0 1 12 0M12 3v4m-9 1 2 2m16-2-2 2M5 21h14"/></symbol>
+<symbol id="print" viewBox="0 0 24 24"><path d="M6 9V3h12v6M6 18H2V9h20v9h-4M6 14h12v7H6zM17 11.5h1"/></symbol>
+<symbol viewBox="0 0 24 24" id="play"><path fill="currentColor" stroke="none" d="M7 4 20 12 7 20Z"/></symbol>
+<symbol viewBox="0 0 24 24" id="left"><path d="M19 12H5M12 5l-7 7 7 7"/></symbol>
+<symbol viewBox="0 0 24 24" id="right"><path d="M5 12h14M12 5l7 7-7 7"/></symbol>
+</svg>
+<header id="nav">
+ <div class="wrap top">
+ <button class="brand" id="home" aria-label="Guillaume Bru, retour à l’accueil"><img src="/mon-projet/monogramme-gb.svg" alt="">Guillaume Bru</button>
+ <nav aria-label="Sur cette page"><a href="#calculateur">Le calculateur</a><a href="#activite">Mon accompagnement</a><a href="#faq">Questions fréquentes</a></nav>
+ <button class="navbtn" data-start>Mon bilan gratuit</button>
+ <button class="navbtn" id="quit" hidden>Retour à l’accueil</button>
+ </div>
+</header>
 <main>
+<noscript><div class="wrap block">Active JavaScript pour faire ton bilan ou <a class="link" href="https://calendly.com/guillaume-bru/cae">réserve ton échange de 45 minutes avec Guillaume</a>.</div></noscript>
 <div id="landing">
-<section class="hero">
-<picture><source media="(max-width:720px)" srcset="/mon-projet/cove.webp"><img src="/mon-projet/coast.webp" alt="Positano et ses maisons en terrasse au-dessus de la mer" fetchpriority="high"></picture>
-<div class="wrap stage">
-<div class="lead"><div class="eyebrow">Un complément de revenu</div>
-<h1>Tu gardes ton salaire.<br><em>Et si tes projets<br>avançaient aussi&nbsp;?</em></h1>
-<p>Ce voyage que tu regardes chaque année. Les travaux qui attendent. Ou juste un mois où tu peux dire oui sans refaire tes comptes.</p>
-<p><strong>Combien te faudrait-il de plus chaque mois pour que ça change&nbsp;?</strong></p>
-<button class="btn" data-start>Faire mon bilan gratuit</button>
-<ul class="micro checks"><li><svg><use href="#check"/></svg>3 questions</li><li><svg><use href="#check"/></svg>Bilan immédiat</li><li><svg><use href="#check"/></svg>Sans engagement</li></ul></div>
-<span class="place"><svg><use href="#pin"/></svg> Positano, Italie</span>
-</div></section>
-<section class="light"><div class="wrap duo reveal">
-<div><div class="eyebrow">À toi de faire le calcul</div><h2>Combien d’heures<br><em>pour ton projet&nbsp;?</em></h2>
-<p>Tu avais commencé à regarder les billets. Puis il a fallu changer les pneus. Et te voilà à dire «&nbsp;on partira l’an prochain&nbsp;».</p>
-<p>Si tu devais financer ce départ avec des heures en plus au travail, combien de soirées ou de samedis ça représenterait&nbsp;?</p>
-<p>Essaie avec tes chiffres. Tu peux faire le calcul sans laisser tes coordonnées.</p></div>
-<div class="calc"><div class="fields"><label>En plus par mois<span class="unit"><input id="monthly" inputmode="decimal" maxlength="10" value="400">€</span><input id="range" type="range" min="100" max="2000" step="50" value="400" aria-label="Ajuster le montant mensuel"></label><label>Taux horaire net<span class="unit"><input id="hourly" inputmode="decimal" maxlength="10" value="16">€/h</span></label></div>
-<div class="metrics"><div><strong id="annual"></strong>sur un an</div><div><strong id="hours"></strong>de travail par mois</div></div><p class="equiv" id="equiv"></p>
-<p class="small" id="calc-note"></p><p class="small">Équivalence à taux constant, hors majoration. Ces chiffres illustrent ton objectif. Aucun revenu n’est garanti.</p>
-<button class="btn" id="use">Poursuivre avec ces chiffres</button></div>
-</div></section>
-<section class="wrap story reveal">
-<div class="portrait"><img src="/mon-projet/linen-800.webp" loading="lazy" alt="Guillaume Bru en promenade au bord de la mer"><span>Guillaume Bru</span></div>
-<div><div class="eyebrow">Faisons connaissance</div><h2>Moi aussi,<br><em>je suis salarié.</em></h2>
-<p>Depuis 2021, je développe une activité à côté de mon travail. Je tiens à pouvoir compter sur mon salaire. Et quand je pense aux voyages que j’ai envie de faire, j’ai aussi envie de pouvoir fixer une date.</p>
-<p>Ce qui m’intéresse, c’est ce que tu aimerais pouvoir dire à tes proches. «&nbsp;J’ai réservé les billets.&nbsp;» «&nbsp;On peut enfin refaire la cuisine.&nbsp;» Ou simplement «&nbsp;Vas-y, ça me fait plaisir.&nbsp;»</p>
-<p>Si tu veux qu’on en parle, je te répondrai personnellement. On partira de ton projet, du temps que tu veux garder pour toi et de tes questions. Je te présenterai mon activité <strong>et on verra si c’est fait pour toi.</strong></p>
-<button class="btn" data-start>Faire le point sur mon projet</button></div></section>
-<section class="wrap faq faqnum reveal"><h2>Avant de <em>commencer</em></h2><div>
-<details><summary>Qu’est-ce que je vais recevoir&nbsp;?</summary><p>Ton bilan s’affiche sur cette page. Tu y retrouves ton objectif sur un mois et sur un an. Si tu indiques ton taux horaire, tu vois aussi l’équivalent en heures de travail.</p></details>
-<details><summary>Dois-je prendre rendez-vous&nbsp;?</summary><p>Non. Tu peux t’arrêter au bilan, m’écrire sur WhatsApp ou choisir un rendez-vous de 45 minutes sur Zoom. Pour commencer la conversation, je te poserai une dernière question sur ce que tu veux réaliser.</p></details>
-<details><summary>Est-ce que ça m’engage à quelque chose&nbsp;?</summary><p>Le bilan et le premier échange sont gratuits. Si tu souhaites découvrir l’activité, on parlera de ce qu’elle demande, de ses frais et de ses limites avant toute décision.</p></details></div></section>
-<section class="closing closing-img reveal"><img class="bgimg" src="/mon-projet/cove.webp" alt="" loading="lazy"><svg><use href="#star"/></svg><h2>Et toi, à quoi aimerais-tu<br><em>pouvoir dire oui&nbsp;?</em></h2><button class="btn" data-start>Faire mon bilan gratuit</button></section>
+<section class="hero" id="debut">
+ <picture><source id="mobileCover" media="(max-width:680px)" srcset="/mon-projet/cove.webp"><img id="desktopCover" src="/mon-projet/coast.webp" alt="Maisons de Positano sur la côte amalfitaine" fetchpriority="high"></picture>
+ <div class="wrap frame">
+ <div class="pitch">
+ <div class="kicker">Complément de revenu</div>
+ <h1>Et si ton salaire<br>n’était plus ta seule<br><em>source de revenus&nbsp;?</em></h1>
+ <p>Découvre comment développer une activité complémentaire dans l’univers du voyage, à ton rythme, sans quitter ton emploi.</p>
+ <div class="hero-go">
+  <button class="cta" data-start><svg aria-hidden="true"><use href="#compass"/></svg>Faire mon bilan personnalisé</button>
+  <ul class="ticks"><li><svg aria-hidden="true"><use href="#check"/></svg>Gratuit</li><li><svg aria-hidden="true"><use href="#check"/></svg>6 questions</li><li><svg aria-hidden="true"><use href="#check"/></svg>Résultat immédiat</li></ul>
+  <small>Sans engagement et sans obligation de rendez-vous.</small>
+ </div>
+ </div>
+ <div class="location"><svg><use href="#pin"/></svg>Positano, Italie</div>
+ </div>
+</section>
+<section class="introline" aria-label="Ton accompagnement">
+ <div class="wrap welcome">
+  <div class="avatar"><img id="portrait" src="/assets/night-800.webp" alt="Guillaume Bru"></div>
+  <div class="bio"><strong>Guillaume Bru</strong><span>Salarié en banque depuis 2011, entrepreneur dans le voyage depuis 2021.</span><span>Je t’accompagne personnellement, étape par étape.</span></div>
+  <button class="readstory" id="readStory"><i><svg aria-hidden="true"><use href="#play"/></svg></i><span>Mon parcours en images<small>30 secondes</small></span></button>
+ </div>
+</section>
+<section class="paper block" id="calculateur" aria-labelledby="calc-heading">
+ <div class="wrap calc-layout">
+  <div class="calc-intro">
+   <div class="kicker">Ton objectif en chiffres</div>
+   <h2 id="calc-heading">Et si tu pouvais gagner plus <em>sans sacrifier tout ton temps libre&nbsp;?</em></h2>
+   <p>Un voyage, des travaux, un peu plus de liberté au quotidien… Quand on est salarié, on pense souvent aux heures supplémentaires pour financer ses projets.</p>
+   <p><strong>À ton salaire actuel, combien d’heures de travail représenterait le complément de revenu que tu aimerais avoir&nbsp;?</strong></p>
+   <p class="quiet">Fais le calcul sans laisser tes coordonnées. Ton salaire reste sur cet appareil.</p>
+  </div>
+  <div class="estimate">
+   <label class="money-question" for="amount">Combien aimerais-tu gagner en plus chaque mois&nbsp;?</label>
+   <div class="inline-number main-amount"><input value="500" maxlength="12" inputmode="numeric" id="amount" autocomplete="off" aria-describedby="amountError"><span aria-hidden="true">€</span></div>
+   <input type="range" min="100" max="2000" step="50" value="500" id="slider" aria-label="Objectif mensuel en euros">
+   <div class="limits"><span id="minGoal">100 €</span><span id="maxGoal">2 000 €</span></div>
+   <div id="amountError" role="status" class="calc-error" hidden></div>
+   <div class="calc-selection">
+    <div class="mode-group" role="group" aria-label="Choisir le mode de calcul">
+     <button type="button" id="byRate" aria-pressed="true" aria-controls="directRate">Taux horaire</button>
+     <button type="button" id="bySalary" aria-pressed="false" aria-controls="salaryFields">Salaire mensuel</button>
+    </div>
+    <div id="directRate">
+     <div class="hourrow"><label for="rate">Ton taux horaire net <small>(facultatif)</small></label><div class="unit"><input id="rate" value="16" maxlength="12" inputmode="decimal" autocomplete="off" aria-describedby="rateHint rateError"><span>€/h</span></div></div>
+     <div id="rateHint" class="calc-help">16 €/h est un exemple. Tu peux modifier ou effacer ce montant.</div>
+    </div>
+    <div id="salaryFields" hidden>
+     <div class="pay-grid">
+      <label for="salary">Salaire net mensuel<span class="unit"><input id="salary" type="text" inputmode="decimal" maxlength="14" placeholder="Ex. 2 000" autocomplete="off" aria-describedby="estimateRate rateError"><span>€</span></span></label>
+      <label for="weekly">Heures par semaine<span class="unit"><input id="weekly" type="text" inputmode="decimal" value="35" maxlength="6" autocomplete="off" aria-describedby="estimateRate rateError"><span>h</span></span></label>
+     </div>
+     <div id="estimateRate" class="calc-help"></div>
+    </div>
+    <div id="rateError" role="status" class="calc-error" hidden></div>
+   </div>
+   <div class="duostats calc-stats">
+    <div><strong id="year">6 000 €</strong><span>sur un an</span></div>
+    <div><strong id="fiveYears">30 000 €</strong><span>sur cinq ans</span></div>
+   </div>
+   <div id="timePanel" class="time-panel">
+    <div class="time-title"><svg aria-hidden="true"><use href="#clock"/></svg><span id="timeLabel">À ton taux horaire actuel</span></div>
+    <div class="time-pair">
+     <div><strong id="hours">31 h 15</strong><span>par mois</span></div>
+     <div><strong id="annualHours">375 h</strong><span>par an</span></div>
+    </div>
+    <div class="time-week" id="weekRow">Soit environ <b id="weeks">10,7 semaines</b> de 35 h par an.</div>
+    <div id="weekVisual">
+     <div id="weekChart" aria-hidden="true"><i data-week><b></b></i><i data-week><b></b></i><i data-week><b></b></i><i data-week><b></b></i><i data-week><b></b></i><i data-week><b></b></i><i data-week><b></b></i><i data-week><b></b></i><i data-week><b></b></i><i data-week><b></b></i><i data-week><b></b></i><i data-week><b></b></i><i data-week><b></b></i><i data-week><b></b></i><i data-week><b></b></i><i data-week><b></b></i><i data-week><b></b></i><i data-week><b></b></i><i data-week><b></b></i><i data-week><b></b></i><i data-week><b></b></i><i data-week><b></b></i><i data-week><b></b></i><i data-week><b></b></i><i data-week><b></b></i><i data-week><b></b></i><i data-week><b></b></i><i data-week><b></b></i><i data-week><b></b></i><i data-week><b></b></i><i data-week><b></b></i><i data-week><b></b></i><i data-week><b></b></i><i data-week><b></b></i><i data-week><b></b></i><i data-week><b></b></i><i data-week><b></b></i><i data-week><b></b></i><i data-week><b></b></i><i data-week><b></b></i><i data-week><b></b></i><i data-week><b></b></i><i data-week><b></b></i><i data-week><b></b></i><i data-week><b></b></i><i data-week><b></b></i><i data-week><b></b></i><i data-week><b></b></i><i data-week><b></b></i><i data-week><b></b></i><i data-week><b></b></i><i data-week><b></b></i></div>
+     <div id="weekLegend">Chaque case représente une semaine sur 52.</div>
+    </div>
+   </div>
+   <div class="screen-only" id="spoken" aria-live="polite" aria-atomic="true"></div>
+   <p class="fine" id="limitNote">Équivalence théorique à taux constant, hors majorations. Elle ne prédit ni tes revenus ni le temps à consacrer à l’activité.</p>
+  </div>
+  <div class="calc-next">
+   <h3>Et dans ta semaine, <em>quelle place pour ton projet&nbsp;?</em></h3>
+   <p>Ton objectif est déjà renseigné. On regarde maintenant comment avancer à ton rythme, en gardant du temps pour toi.</p>
+   <button id="apply" class="cta dark"><svg aria-hidden="true"><use href="#compass"/></svg>Faire mon bilan personnalisé</button>
+  </div>
+ </div>
+</section>
+
+<section class="block story">
+ <div class="wrap split">
+ <div class="portraits">
+ <img id="office" class="mainpic" src="/assets/costume-800.webp" alt="Guillaume Bru, face à l’objectif, devant une mosaïque" loading="lazy">
+ <img id="training" class="smallpic" src="/assets/talk-570.webp" alt="Guillaume pendant une présentation" loading="lazy">
+ </div>
+ <div>
+ <div class="kicker">Guillaume Bru</div>
+ <h2>Moi aussi,<br><em>je suis salarié.</em></h2>
+ <p>Je travaille en banque depuis 2011. En 2021, j’ai lancé une activité indépendante dans le voyage, en parallèle de mon emploi.</p>
+ <p>Quand je regarde les billets pour un voyage, ce que j’aime, c’est le moment où je peux enfin dire «&nbsp;On part à cette date-là.&nbsp;» Pour toi, c’est peut-être tout autre chose.</p>
+ <p>Si on échange, c’est par là que je commencerai. <strong>Qu’est-ce que tu aimerais pouvoir faire en premier&nbsp;?</strong> Ensuite, on regardera ensemble le temps que tu peux y consacrer et les moments que tu veux garder pour toi.</p>
+ <button class="cta" data-start>Faire le point sur mon projet</button>
+ </div>
+ </div>
+</section>
+<section class="activity block" id="activite">
+<div class="wrap">
+ <div class="kicker">Ton projet à mes côtés</div>
+ <h2>Je t’accompagne<br> <em>étape par étape.</em></h2>
+ <div class="pillars">
+ <article><svg><use href="#compass"/></svg><h3>Définir ton objectif</h3><p>On part de ce que tu aimerais pouvoir faire avec un complément de revenu. Ensemble, on chiffre ton projet et on fixe un objectif mensuel.</p></article>
+ <article><svg><use href="#clock"/></svg><h3>Trouver ton rythme</h3><p>On regarde ta semaine de travail et les moments que tu veux garder pour toi. Je t’aide à trouver des créneaux pour te former et développer ton activité.</p></article>
+ <article><svg><use href="#chat"/></svg><h3>Passer à la pratique</h3><p>Je te forme dès le démarrage et je t’accompagne tout au long de ton parcours, jusqu’à ce que tu puisses voler de tes propres ailes.</p></article>
+ </div>
 </div>
-<section class="panel" id="identity" hidden><div class="eyebrow">Ton bilan personnel</div><h2>Faisons connaissance.</h2>
-<p class="small">Dès que ton prénom, ton nom et ton numéro sont remplis, tes réponses sont enregistrées et accessibles à Guillaume, même si tu t’arrêtes.</p><form id="contactForm"><div class="fields"><label>Prénom<input id="firstName" autocomplete="given-name" required maxlength="80"></label><label>Nom<input id="lastName" autocomplete="family-name" required maxlength="80"></label></div><label>Téléphone WhatsApp<input id="phone" type="tel" autocomplete="tel" required maxlength="24" placeholder="06 00 00 00 00"></label>
-<label class="check"><input id="allowContact" type="checkbox">J’autorise Guillaume à me recontacter sur WhatsApp au sujet de l’activité complémentaire, même si je ne termine pas. Facultatif.</label>
-<button class="btn" type="submit">Commencer les 3 questions</button></form></section>
-<section class="panel" id="formArea" hidden><div class="eyebrow" id="count"></div><div class="track"><i id="progress"></i></div><div id="screen"><h2 id="question" tabindex="-1"></h2><div id="body"></div></div><div class="bar"><button class="plain" id="back">Retour</button><button class="btn" id="next">Continuer</button></div></section>
-<section class="panel" id="end" hidden><div class="eyebrow">Ton bilan</div><h2><span id="person"></span>, ton objectif est de <em id="goal"></em> de plus par mois.</h2>
-<div class="metrics"><div><strong id="total"></strong>sur un an</div><div id="work"><strong id="time"></strong>de travail par mois</div></div>
-<p class="small" id="estimate"></p><p>Ce que tu veux laisser derrière toi</p><blockquote id="pain"></blockquote><p id="when"></p>
-<h2>On en <em>parle&nbsp;?</em></h2><p>J’aimerais savoir ce que tu ferais en premier avec ce montant. Je te présenterai l’activité que je développe à côté de mon emploi, et on verra si c’est fait pour toi.</p>
-<a class="btn" id="wa" target="_blank" rel="noreferrer"><svg><use href="#bubble"/></svg>M’écrire sur WhatsApp</a><p class="small">Tu peux modifier le message avant de l’envoyer. C’est moi qui te réponds.</p>
-<button id="book" class="btn outline"><svg><use href="#calendar"/></svg>Choisir un rendez-vous · 45 min</button><p><button class="plain" id="edit">Revoir mes réponses</button></p></section>
-<section class="panel" id="booking" hidden><div class="eyebrow">Avant notre rendez-vous</div><h2 id="last"></h2><textarea id="project" aria-labelledby="last" maxlength="1200" placeholder="Je réserverais enfin…"></textarea><p class="small">Tu choisiras ensuite ton créneau de 45 minutes sur Calendly. Le rendez-vous sur Zoom sera confirmé une fois la réservation terminée.</p><button id="reserve" class="btn">Voir les créneaux sur Calendly</button><p><button id="cancel" class="plain">Retour à mon bilan</button></p></section>
-<div id="save" hidden><span role="status" id="status"></span> <button id="retry" class="plain" hidden>Réessayer</button></div>
+</section>
+<section class="album" aria-labelledby="galleryTitle">
+ <div class="wrap">
+  <div class="albumHead">
+   <div><div class="kicker">Carnet de voyage</div><h2 id="galleryTitle">Une activité qui se vit <em>aussi ensemble.</em></h2></div>
+   <div><p>Ce que je retiens d’un voyage, c’est souvent avec qui je l’ai fait. Sur le quai avant le départ, dans les rues de Málaga ou avec mes proches à Paris, chacun de ces moments me rappelle pourquoi j’ai commencé.</p>
+    <button type="button" class="vlog" id="watchVlog" aria-haspopup="dialog" aria-controls="vlogPlayer"><svg aria-hidden="true"><use href="#play"/></svg>Voir mon vlog en Turquie et à Londres</button>
+   </div>
+  </div>
+  <div class="reel" tabindex="0" role="region" aria-label="5 souvenirs de voyage. Fais défiler les photos ou utilise les flèches du clavier." id="reel">
+   <figure data-shot class="group"><div><img id="groupPic" alt="Photo de groupe sur un quai, devant les bateaux" loading="lazy" src="/assets/port-1200.webp"></div><figcaption>Se retrouver à l’autre bout du quai</figcaption></figure>
+   <figure data-shot><div><img id="malaga" alt="Guillaume et Charline à Málaga" loading="lazy" src="/assets/malaga-800.webp"></div><figcaption>Quelques jours à deux à Málaga</figcaption></figure>
+   <figure data-shot class="paris"><div><img id="friends" alt="Guillaume avec ses proches au bord de la Seine" loading="lazy" src="/assets/paris-1200.webp"></div><figcaption>Paris, avec mes proches</figcaption></figure>
+   <figure data-shot><div><img id="walk" alt="Guillaume en promenade au bord de l’eau" loading="lazy" src="/assets/linen-480.webp"></div><figcaption>Marcher sans regarder l’heure</figcaption></figure>
+   <figure data-shot><div><img id="dusk" alt="Guillaume face au coucher de soleil, sur une plage" loading="lazy" src="/assets/sunset-personal.webp"></div><figcaption>Prendre le temps de voir le soleil se coucher</figcaption></figure>
+  </div>
+  <div class="albumFoot"><span id="albumPosition" aria-live="polite">01 / 05</span><div class="track"><span id="photoLine"></span></div>
+   <button id="galleryBack" aria-label="Photo précédente" aria-controls="reel"><svg><use href="#left"/></svg></button>
+   <button id="galleryNext" aria-label="Photo suivante" aria-controls="reel"><svg><use href="#right"/></svg></button>
+  </div>
+ </div>
+</section>
+<section id="faq" class="paper block">
+<div class="wrap split">
+ <div><div class="kicker">Questions fréquentes</div><h2>Avant de<br><em>te lancer.</em></h2><p>Tu peux consulter ton bilan et en rester là. Si tu veux creuser une question, je te réponds personnellement.</p></div>
+ <div class="questions">
+ <details><summary>Que contient mon bilan&nbsp;?</summary><p>Tu retrouves ton projet, ton objectif sur un mois, un an et cinq ans, tes disponibilités et une première action adaptée à tes réponses. Tu peux consulter le résultat sans donner ton numéro.</p></details>
+ <details><summary>Est-ce compatible avec mon emploi&nbsp;?</summary><p>On regarde les créneaux que tu peux réellement libérer pour apprendre, présenter le service et suivre tes contacts. Pense aussi à vérifier les règles qui s’appliquent à ton emploi.</p></details>
+ <details><summary>Je débute et j’ai peu de contacts. Comment faire&nbsp;?</summary><p>Tu n’as pas besoin d’un grand réseau pour te lancer. On voit ensemble si tu te sens plus à l’aise avec les particuliers (B2C), les professionnels (B2B) ou les deux. Je t’accompagne ensuite pas à pas pour trouver tes premiers clients au-delà de ton entourage.</p></details>
+ <details><summary>Est-ce du marketing de réseau&nbsp;?</summary><p>Oui, c’est du marketing de réseau. Tes commissions dépendent du chiffre d’affaires que tu réalises. Tu peux aussi bâtir une équipe, mais c’est entièrement facultatif. En formation, je te montre comment fonctionne la duplication. Chaque membre de ton équipe apprend à appliquer la méthode et à la transmettre à son tour.</p></details>
+ <details><summary>Quels frais faut-il prévoir&nbsp;?</summary><p>Le bilan et notre échange sont gratuits. Lors de notre appel, je te présente en toute transparence l’ensemble des frais liés à l’activité pour que tu puisses décider en connaissance de cause.</p></details>
+ <details><summary>Peut-on prévoir ce que je vais gagner&nbsp;?</summary><p>Non. Des commissions peuvent être versées sur les ventes éligibles, selon les conditions du programme. Tes résultats peuvent être nuls et tes frais peuvent dépasser tes commissions. L’objectif que tu indiques sert à guider la discussion.</p></details>
+ <details><summary>Qu’est-ce qu’on va regarder ensemble&nbsp;?</summary><p>On part de ton bilan. Si tu as trois heures par semaine, par exemple, je te montre comment je les répartirais entre la formation, la recherche de clients et le suivi. Dès notre premier échange, je te donne aussi le nom de l’entreprise et du service, les tarifs et les conditions de rémunération pour que tu puisses les vérifier à ton rythme.</p></details>
+ <details><summary>Dois-je prendre rendez-vous&nbsp;?</summary><p>Non. Une fois ton bilan affiché, tu peux le garder pour toi, m’écrire sur WhatsApp ou choisir un échange de 45 minutes sur Zoom pour étudier le projet ensemble.</p></details>
+ </div>
+</div>
+</section>
+<section class="finale"><div class="wrap"><div class="kicker center">À toi de jouer</div>
+<h2>Et toi, quel projet<br><em>te tient à cœur&nbsp;?</em></h2>
+<button class="cta" data-start><svg><use href="#compass"/></svg>Faire mon bilan personnalisé</button>
+</div></section>
+<footer><div class="wrap">
+ <div class="bottom"><div class="brand"><img src="/mon-projet/monogramme-gb.svg" alt="">Guillaume Bru</div><button class="link" id="demo">Voir un exemple de bilan</button><a href="#debut">Haut de page</a></div>
+ <details><summary>À propos de tes réponses</summary>
+  <p>Tu peux consulter ton bilan sans donner tes coordonnées. Si ton navigateur le permet, tes choix et ton objectif peuvent être restaurés dans cet onglet pendant 30 minutes. Ton salaire, ton taux horaire, tes précisions écrites et tes coordonnées restent hors de ce brouillon.</p>
+  <p>Quand tu valides le formulaire de contact, tes coordonnées, tes réponses, le canal choisi, la source de ta visite et ton choix de rappel sont enregistrés pour préparer ton échange avec Guillaume. Ton salaire et ton taux horaire ne sont pas transmis. Tu peux demander la suppression de tes données ou retirer ton accord en écrivant à guillaume@guillaumebru.com.</p>
+  <p>Le lecteur YouTube se charge au clic sur le vlog. Si tu choisis un rendez-vous, tu finalises ta réservation sur Calendly. Sur WhatsApp, tu confirmes toi-même l’envoi de ton message.</p>
+  <button id="forget" class="link">Effacer mon bilan sur cet appareil</button><span id="erased" role="status"></span>
+ </details>
+ <details><summary>Mentions légales</summary><p>Guillaume Bru, entrepreneur individuel à Figeac, SIRET 101 064 566 00017, est l’éditeur et le directeur de la publication. Contact par courriel à guillaume@guillaumebru.com. Hébergement par GitHub, Inc., San Francisco, États-Unis.</p></details>
+ <details><summary>Crédits photo</summary><p>Positano par Fang Guo sur Unsplash · <a href="https://unsplash.com/photos/ESrRxqxITgk" rel="noopener noreferrer" target="_blank">Paysage</a> · <a href="https://unsplash.com/photos/c38UuCHNv4A" rel="noopener noreferrer" target="_blank">Vue verticale</a> · <a href="https://unsplash.com/license" rel="noopener noreferrer" target="_blank">Licence</a>. Photographies personnelles de Guillaume Bru.</p></details>
+</div></footer>
+</div>
+<section id="quiz" hidden>
+ <div class="wrap quizwrap">
+ <div class="side"><div class="kicker">Ton bilan personnel</div><h2 id="sideTitle"></h2><p id="sideText"></p><div class="sidenote" id="sideNote"></div></div>
+ <div class="card paper">
+ <div class="progress-label" aria-live="polite" aria-atomic="true"><span id="step"></span><span id="topic"></span></div>
+ <div class="progress"><div id="bar"></div></div>
+ <div id="currentQ"><h2 id="qTitle" tabindex="-1"></h2><p class="qNote" id="qNote"></p>
+ <div id="qBody"></div></div>
+ <label class="autoControl" id="autoWrap" hidden><input type="checkbox" checked id="auto">Passer à la suite après mon choix</label>
+ <div class="quizfoot"><button class="link" id="back">Retour</button><button class="cta dark" id="next">Continuer</button></div>
+ </div>
+ </div>
+</section>
+<section id="results" hidden>
+ <div class="wrap resgrid">
+ <div id="report" class="paper"></div>
+ <aside id="actions"></aside>
+ <details id="more" class="paper"><summary>Consulter mon bilan détaillé</summary><div id="deep"></div></details>
+ <div class="extras"><button class="link" id="printReport"><svg aria-hidden="true"><use href="#print"/></svg>Imprimer mon bilan</button><button class="link" id="backHome">Retour à l’accueil</button><button class="link" id="restart">Refaire le bilan</button></div>
+ </div>
+</section>
 </main>
-<footer class="wrap"><div class="foot"><span class="fbrand"><img src="/mon-projet/monogramme-gb.svg" alt="">Guillaume Bru</span></div><details><summary>À propos de tes réponses</summary><p>Après le début du formulaire, le brouillon reste sur cet appareil. Une fois tes coordonnées complètes, les saisies et la source du questionnaire sont enregistrées progressivement et destinées au suivi dans le tableau Notion de Guillaume. Le rappel est facultatif. Tu peux retirer ton accord en décochant la case de coordonnées. Sur un appareil partagé, utilise la navigation privée pour éviter que quelqu’un reprenne ton brouillon.</p></details>
-<details><summary>Mentions légales</summary><p>Éditeur : Guillaume Bru, entrepreneur individuel (micro-entreprise), SIRET 101 064 566 00017, Figeac. Directeur de la publication : Guillaume Bru. Contact : guillaume@guillaumebru.com. Hébergement : GitHub, Inc., San Francisco, États-Unis.</p></details><details><summary>Crédits photo</summary><p>Positano par Fang Guo sur Unsplash · <a href="https://unsplash.com/photos/ESrRxqxITgk">Paysage</a> · <a href="https://unsplash.com/photos/c38UuCHNv4A">Vue verticale</a> · <a href="https://unsplash.com/license">Licence</a></p></details></footer>
-<div class="stickycta" id="sticky" aria-hidden="true"><button class="btn" data-start tabindex="-1">Faire mon bilan gratuit</button></div><script src="/mon-projet/app.js"></script><script src="/mon-projet/finitions.js"></script></body></html>
+<dialog id="modal" aria-labelledby="modalTitle" class="paper">
+<div class="modalhead"><span class="kicker">Guillaume Bru</span><button aria-label="Fermer" id="close"><svg><use href="#x"/></svg></button></div>
+<div id="dialogBody"></div>
+</dialog>
+<dialog id="vlogPlayer" aria-labelledby="vlogTitle">
+ <div class="vlogHead">
+  <h2 id="vlogTitle">Turquie <em>et Londres</em></h2>
+  <button type="button" id="vlogClose" aria-label="Fermer le vlog" autofocus><svg aria-hidden="true"><use href="#x"/></svg></button>
+ </div>
+ <div id="vlogFrame" data-video="https://www.youtube-nocookie.com/embed/wAghkysehyc?playsinline=1&amp;rel=0&amp;autoplay=1"></div>
+
+ <div class="vlogFoot">
+  <button type="button" class="link" id="vlogReturn">Revenir à la page</button>
+  <button type="button" class="cta" id="vlogStart">Faire mon bilan personnalisé</button>
+ </div>
+</dialog>
+<dialog id="storyPlayer" aria-label="Mon parcours en images">
+ <div id="film"><img id="shot" alt=""><div class="matte"></div>
+  <div class="filmTop"><div class="filmMeter"><span id="filmProgress"></span></div><div class="filmHeader"><span>Guillaume Bru · <span id="clipNo"></span></span><button aria-label="Fermer le récit" id="endFilm"><svg><use href="#x"/></svg></button></div></div>
+  <div id="stillCopy"><div class="kicker" id="sceneName"></div><p id="subtitle"></p></div>
+  <div class="filmBtns"><button id="prior" aria-label="Image précédente"><svg><use href="#left"/></svg></button><button id="pauseFilm">Pause</button><button id="after" aria-label="Image suivante"><svg><use href="#right"/></svg></button></div>
+ </div>
+ <button id="filmStart" class="cta">Faire mon bilan personnalisé</button>
+</dialog>
+<script src="/mon-projet/bilan-v4.js"></script>
+</body></html>
