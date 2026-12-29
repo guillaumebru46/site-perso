@@ -427,7 +427,7 @@ function offerReport(){
  '<form id="mailForm"><label class="field">Ton prénom<input id="mailFirst" required maxlength="45" autocomplete="given-name"></label>'+
  '<label class="field">Ton adresse e-mail<input id="mailAddress" type="email" required autocomplete="email" maxlength="254"></label>'+
  '<p id="mailStatus" role="status" class="helper"></p><button id="mailSend" type="submit" class="cta dark" style="width:100%">Recevoir mon bilan par e-mail</button>'+
- '<p class="fine">Guillaume enregistre ton prénom, ton e-mail et tes réponses sélectionnées pour t’envoyer ton bilan via Brevo. Ton salaire et tes notes libres restent privés. Aucune inscription à une newsletter.</p></form>';
+ '<p class="fine">Guillaume enregistre ton prénom, ton e-mail et tes choix dans la liste « Bilan personnalisé » de Brevo pour gérer et envoyer ton bilan. Ton salaire et tes notes libres restent privés. Aucune inscription à une newsletter.</p></form>';
  $('resultTitle').focus({preventScroll:true});moveTop();
  $('edit').onclick=()=>{complete=false;inProgress=true;step=0;show('quiz');draw()};
  const send=$('mailSend'),status=$('mailStatus');
