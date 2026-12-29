@@ -156,17 +156,17 @@ const projects=['Voyager davantage','Financer des travaux ou un achat immobilier
 const icons=['plane','house','fund','leaf','heart','case','pen'];
 const pain=['Attendre mon salaire pour me faire plaisir','Reporter un projet qui me tient à cœur','Compter chaque dépense','Faire des heures supplémentaires','Dépendre d’une seule source de revenus','Renoncer à des moments avec mes proches'];
 const avail=['Moins de 2 heures','Entre 2 et 5 heures','Entre 5 et 10 heures','Plus de 10 heures','Je dois encore voir comment m’organiser'];
-const openness=['J’ai envie de démarrer et d’aller chercher mes premiers clients','Je me lancerais avec une formation et un accompagnement','Je voudrais voir comment ça se passe avant de me décider','Je veux d’abord comprendre les frais et les commissions','Je cherche uniquement un revenu automatique'];
+const barriers=['Je ne sais pas par où commencer','Je n’ai pas encore trouvé le bon projet','J’ai peur de me lancer seul','Je manque de temps au quotidien','J’ai peur d’investir sans avoir de résultats','Rien ne me bloque, je suis prêt à passer à l’action'];
 const timing=['Dès que possible','Dans les 30 prochains jours','Dans les trois prochains mois','Plus tard','Je suis en phase de découverte'];
 const steps=[
  ['Ton projet','Qu’aimerais-tu faire avec un complément de revenu ?','Tu peux choisir plusieurs réponses.','Ce qui compte <em>pour toi.</em>','Pense à la première chose à laquelle tu aimerais pouvoir dire oui. Un billet d’avion, des travaux, un week-end en famille…'],
  ['Ton objectif','Combien aimerais-tu avoir en plus chaque mois ?','Choisis un montant ou saisis le tien en euros entiers.','Un chiffre qui <em>a du sens.</em>','Choisis le montant qui ferait une différence pour toi. C’est un objectif personnel, sans promesse de résultat.'],
  ['Ta motivation','Qu’aimerais-tu ne plus avoir à faire ?','Choisis ce qui te pèse le plus aujourd’hui.','Derrière les chiffres, <em>ton quotidien.</em>','Un projet prend souvent forme dans un moment tout simple. La dernière fois que tu as dû renoncer à quelque chose, par exemple.'],
  ['Ton temps','Combien de temps pourrais-tu consacrer à une activité chaque semaine ?','Pense à une semaine ordinaire, avec ton travail et tes proches.','Une place dans <em>ton agenda.</em>','Il faut du temps pour découvrir le service, échanger avec des voyageurs et assurer un suivi. L’idée est de partir de tes disponibilités réelles.'],
- ['Ton état d’esprit','Si je t’accompagne étape par étape, comment envisages-tu de démarrer ?','Choisis la réponse qui te ressemble le plus aujourd’hui.','Par où <em>commencer ?</em>','Quand on échange, je pars de ce que tu aimerais réussir à faire et de ce qui te freine. Ta réponse m’aide à préparer cet échange.'],
+ ['Tes freins','Qu’est-ce qui t’a empêché jusqu’ici de développer une source de revenus supplémentaire ?','Choisis la réponse qui te correspond le plus.','Qu’est-ce qui <em>te freine ?</em>','Ta réponse me permet de te proposer une première étape adaptée à ta situation.'],
  ['Ton échéance','Si l’activité te correspond, quand aimerais-tu commencer ?','Ta réponse sert à adapter la suite du bilan. Elle ne t’engage à rien.','Le bon moment, <em>c’est le tien.</em>','Tu peux être prêt à te lancer, avoir encore des questions ou simplement regarder ce qui existe. Ton bilan est accessible sans laisser tes coordonnées.']
 ];
-function blank(){return {p:[],other:'',goal:500,comparison:null,pain:null,note:'',time:null,ready:null,when:null,sample:false}}
+function blank(){return {p:[],other:'',goal:500,comparison:null,pain:null,note:'',time:null,barrier:null,when:null,sample:false}}
 let a=blank(),step=0,mode='landing',complete=false,inProgress=false,originScroll=0,contact={};
 const projectText=()=>a.p.map(i=>i===6?a.other.trim():projects[i]).join(' · ');
 const navStyle=()=>$('nav').classList.toggle('opaque',mode==='landing'&&window.scrollY>35);
@@ -191,18 +191,19 @@ function remember(){
  if(a.sample||!inProgress&&!complete)return;
  $('erased').textContent='';
  // Textes libres, comparaison salariale et coordonnées exclus.
- const {p,goal,pain,time,ready,when}=a;
- try{window.sessionStorage.setItem(draftKey,JSON.stringify({updated:Date.now(),step,complete,p,goal,pain,time,ready,when}))}catch{}
+ const {p,goal,pain,time,barrier,when}=a;
+ try{window.sessionStorage.setItem(draftKey,JSON.stringify({updated:Date.now(),step,complete,p,goal,pain,time,barrier,when}))}catch{}
 }
 function restore(){
  try{
   const v=JSON.parse(window.sessionStorage.getItem(draftKey)||'null');
   if(!v)return;
+  if(v.barrier===undefined&&'ready' in v){v.barrier=null;v.complete=false;v.step=Math.min(v.step,4)}
   const valid=(n,len)=>Number.isInteger(n)&&n>=0&&n<len;
   if(!Number.isFinite(v.updated)||v.updated>Date.now()||Date.now()-v.updated>ttl||!valid(v.step,6)||!Array.isArray(v.p)||v.p.length>7||new Set(v.p).size!==v.p.length||v.p.some(n=>!valid(n,7))||!valid(v.goal,1000000)||
-    ['pain','time','ready','when'].some((k,i)=>v[k]!==null&&!valid(v[k],i?5:6))){forgetStored();return}
-  for(const k of ['p','goal','pain','time','ready','when'])a[k]=v[k];
-  const missing=[a.p.length===0||a.p.includes(6),!a.goal,a.pain===null,a.time===null,a.ready===null,a.when===null].indexOf(true);
+    ['pain','time','barrier','when'].some((k,i)=>v[k]!==null&&!valid(v[k],[6,5,6,5][i]))){forgetStored();return}
+  for(const k of ['p','goal','pain','time','barrier','when'])a[k]=v[k];
+  const missing=[a.p.length===0||a.p.includes(6),!a.goal,a.pain===null,a.time===null,a.barrier===null,a.when===null].indexOf(true);
   complete=v.complete===true&&missing===-1;inProgress=!complete;
   step=missing<0?v.step:Math.min(v.step,missing);remembered=true;
   $('amount').value=String(a.goal||500);updateCalc()
@@ -257,11 +258,11 @@ document.querySelectorAll('[data-start]').forEach(n=>n.onclick=()=>start(false))
 $('apply').onclick=()=>start(true);
 $('demo').onclick=()=>{
  originScroll=window.scrollY;exampleContext={a,step,inProgress,complete,contact,remembered};
- a={...blank(),p:[0,4],goal:500,pain:1,time:1,ready:1,when:1,sample:true};contact={};step=5;result()
+ a={...blank(),p:[0,4],goal:500,pain:1,time:1,barrier:1,when:1,sample:true};contact={};step=5;result()
 };
 
 function ok(){
- return [a.p.length>0&&(!a.p.includes(6)||!!a.other.trim()),a.goal>0,a.pain!==null,a.time!==null,a.ready!==null,a.when!==null][step];
+ return [a.p.length>0&&(!a.p.includes(6)||!!a.other.trim()),a.goal>0,a.pain!==null,a.time!==null,a.barrier!==null,a.when!==null][step];
 }
 function validate(){$('next').disabled=!ok();remember()}
 function option(label,i,multi,marked,icon){
@@ -310,13 +311,13 @@ function draw(){
  $('sideNote').innerHTML=step>0?svg('compass')+'<span>'+esc(projectText())+(step>1?'<br><strong>'+eur(a.goal)+' par mois</strong>':'')+'</span>':svg('clock')+'<span>6 questions · Bilan par e-mail<br>Ton prénom et ton e-mail à la fin.</span>';
  $('back').textContent=step?'Retour':'Accueil';
  $('next').textContent=step===5?'Passer à l’envoi':'Continuer';
- if(step===1)askGoal();else list([projects,[],pain,avail,openness,timing][step],['p','','pain','time','ready','when'][step]);
+ if(step===1)askGoal();else list([projects,[],pain,avail,barriers,timing][step],['p','','pain','time','barrier','when'][step]);
  validate();moveTop();$('qTitle').focus({preventScroll:true});
 }
 $('next').onclick=()=>{cancelNext();if(mode!=='quiz'||!ok())return;if(step===1&&!a.sample){$('amount').value=String(a.goal);updateCalc()}if(step===5)return result();step++;draw()};
 $('back').onclick=()=>{cancelNext();if(!step)return home();step--;draw()};
 function outcome(){
- const direct=a.when<2&&a.ready<=1&&a.time>=1&&a.time<=3;
+ const direct=a.barrier===5&&a.when<2&&a.time>=1&&a.time<=3;
  const timeNote=[
  'Commence par repérer un créneau régulier dans ta semaine. Avec moins de deux heures, vérifie d’abord si tu peux tenir ce rythme, suivi des contacts compris.',
  'Avec 2 à 5 heures par semaine, tu peux tester une organisation en deux temps. Garde un créneau pour apprendre à présenter le service et un autre pour les échanges et le suivi.',
@@ -324,16 +325,15 @@ function outcome(){
  'Avec plus de 10 heures disponibles, commence par une semaine test. Note le temps consacré à ta formation, aux échanges et au suivi pour fixer un rythme durable.',
  'Prends ton agenda des sept prochains jours. Quels créneaux pourrais-tu réellement garder pour une activité, une fois tes obligations et tes temps de repos pris en compte ?'
  ][a.time];
- let action=[
- 'Note deux moments où tu pourrais échanger avec un client. On verra comment préparer un premier contact et ce que tu pourrais lui montrer.',
- 'On cherche ensemble ce qui te met le plus à l’aise, avec des particuliers ou des professionnels. Je te forme et je t’accompagne jusqu’à ce que tu sois autonome.',
- 'Demande-moi un exemple concret pour un particulier ou une entreprise. On verra quelle approche te correspond le mieux.',
- 'Avant de t’engager, demande le détail des frais de départ, des renouvellements et des commissions. Vérifie le coût sur un an, y compris si tu ne réalises aucune vente.'
- ][a.ready];
- let heading=direct?'Préparons ta première semaine':a.ready===3?'Fais le point sur les coûts':a.time===4?'Regarde ton agenda':'Une première piste';
- if(a.when>2&&!direct&&a.ready!==3){heading='Prends le temps de comparer';action='Tu es encore en réflexion. Note les questions à clarifier avant de décider, en particulier le coût sur un an et ce que tu aurais à faire chaque semaine.'}
- if(a.p.includes(0)&&a.ready<=1&&a.when<3&&a.time>0&&a.time<4)action='Pour commencer, note le coût du voyage qui te fait envie et la date à laquelle tu voudrais partir. On pourra chiffrer ce qui te manque chaque mois et regarder les actions à prévoir pour trouver tes premiers clients.';
- if(a.ready===4)return {direct:false,heading:'Cette activité semble éloignée de ton attente',timeNote:'Tu recherches un revenu automatique. Il faut ici présenter un service, trouver des clients et les accompagner. Les commissions sont variables, avec des frais même en l’absence de vente.',action:'Si tu souhaites uniquement un revenu automatique, je te conseille d’en rester à ton bilan.'};
+ const heading=['Choisis une première étape','Définis tes critères','Identifie le soutien dont tu as besoin','Teste ton organisation','Évalue le risque avant de décider','Prépare ta première semaine'][a.barrier];
+ const action=[
+ 'Note la première question que tu te poses sur cette activité. Par exemple, comment trouver un premier client et que lui présenter ? On pourra partir de là, étape par étape.',
+ 'Choisis deux critères qui comptent pour toi, comme la souplesse des horaires ou le contact avec les clients. Compare-les à une semaine concrète dans cette activité.',
+ 'Repère le moment où tu aimerais être accompagné. Je te forme dès le démarrage et je reste à tes côtés jusqu’à ce que tu te sentes autonome.',
+ 'Regarde ta dernière semaine. Quel créneau aurais-tu pu consacrer à ton projet sans empiéter sur ton repos ou tes proches ? Si tu n’en vois aucun, tu peux attendre avant de te lancer.',
+ 'Demande le détail des frais de départ et des dépenses récurrentes. Calcule le coût sur un an si tu ne réalises aucune vente. Tes commissions peuvent être nulles.',
+ 'Choisis une date pour faire le point sur le fonctionnement de l’activité et ses coûts. Si elle te convient, on pourra préparer ta première semaine ensemble.'
+ ][a.barrier];
  return {direct,heading,timeNote,action};
 }
 function result(){
@@ -347,7 +347,7 @@ function result(){
  if(!a.sample)return emailDraft?confirmation():offerReport();
  const o=outcome(),row=(t,v)=>'<div class="row"><strong>'+t+'</strong><span>'+esc(v)+'</span></div>';
  const weekly=['Moins de 2 h','2 à 5 h','5 à 10 h','Plus de 10 h','À préciser'][a.time];
- const active=a.ready!==4;
+
  const summary=a.p[0]===6?a.other.trim():projects[a.p[0]];
  $('report').innerHTML='<div class="rheading"><div class="kicker">Ton bilan personnel</div><button class="link" id="edit">Modifier</button></div>'+
  (a.sample?'<span class="example">Exemple de bilan</span>':'')+
@@ -358,7 +358,7 @@ function result(){
  '<p class="fine">Ces montants illustrent ton objectif. Aucun revenu n’est garanti.</p>';
  $('deep').innerHTML=row(a.p.length>1?'Tes projets':'Ton projet',projectText())+row('Ce que tu veux éviter',pain[a.pain]+(a.note.trim()?' · '+a.note.trim():''))+
  row('Ton temps',avail[a.time]+[' par semaine',' par semaine, soit environ 9 à 22 h par mois',' par semaine, soit environ 22 à 43 h par mois',' par semaine, soit plus de 43 h par mois',''][a.time])+
- row('Ton approche',openness[a.ready])+reportHours(a.goal,a.comparison)+
+ row('Ton frein',barriers[a.barrier])+reportHours(a.goal,a.comparison)+
  '<div class="advice"><h3>'+o.heading+'</h3><p>'+o.timeNote+'</p><p>'+o.action+'</p></div>'+
  (remembered&&!a.sample?'<p class="fine">Bilan restauré. Les précisions écrites et les données de salaire ne sont pas conservées lors du rechargement.</p>':'');
  $('more').open=false;
@@ -386,12 +386,13 @@ function panel(title,body){
 }
 function preparedMessage(name){
  const q=[
- 'Comment tu organiserais une première semaine à ma place ?',
- 'Comment tu me formes pour trouver mes premiers clients ?',
- 'Tu peux me donner un exemple concret avec un premier client ?',
- 'Tu peux m’expliquer les frais et le calcul des commissions ?',
- 'Qu’est-ce qu’il faut faire concrètement pour toucher une commission ?'
- ][a.ready];
+ 'Par quoi tu me conseillerais de commencer ?',
+ 'Tu peux me montrer à quoi ressemble une semaine dans cette activité ?',
+ 'Comment tu m’accompagnes au démarrage et par la suite ?',
+ 'Comment tu t’organises pour concilier ton emploi et cette activité ?',
+ 'Tu peux me détailler les frais sur un an, même si je ne fais aucune vente ?',
+ 'Quelle serait la première étape pour démarrer ?'
+ ][a.barrier];
  const duration=['moins de 2 h','2 à 5 h','5 à 10 h','plus de 10 h',''][a.time];
  const project=['voyager davantage','financer des travaux ou un achat immobilier','épargner et investir','être plus à l’aise en fin de mois','profiter davantage de mes proches','préparer mon indépendance professionnelle','faire avancer mon projet'][a.p[0]];
  return 'Salut Guillaume'+(name?', c’est '+name:'')+' ! Je vise '+eur(a.goal)+' de plus par mois pour '+project+'. '+(duration?'J’ai '+duration+' par semaine.':'Je cherche encore mon rythme.')+'\n'+q;
@@ -404,9 +405,9 @@ const whatsappURL='https://wa.me/33670026814?text=';
 let emailDraft=null;
 const reportURL=draftURL.replace('/draft','/report');
 function confirmation(){
- const o=outcome(),active=a.ready!==4;
+ const o=outcome();
  const book='<button data-channel="book" class="cta '+(o.direct?'':'outline')+'">'+svg('calendar')+'Choisir mon rendez-vous</button><p class="descr">45 min sur Zoom · Gratuit et sans engagement</p>';
- const wa='<button data-channel="wa" class="cta '+(o.direct||!active?'outline':'')+'">'+svg('chat')+(active?'En parler sur WhatsApp':'Poser une question sur WhatsApp')+'</button><p class="descr">Je te réponds personnellement.</p>';
+ const wa='<button data-channel="wa" class="cta '+(o.direct?'outline':'')+'">'+svg('chat')+'En parler sur WhatsApp'+'</button><p class="descr">Je te réponds personnellement.</p>';
 
  $('report').innerHTML='<div class="kicker">Envoi confirmé</div><h2 tabindex="-1" id="resultTitle">Ton bilan est <em>en route.</em></h2>'+
  '<p>Regarde ta boîte mail. Si tu ne vois rien d’ici quelques minutes, vérifie tes courriers indésirables.</p>'+
@@ -436,9 +437,9 @@ function offerReport(){
   if(!first||!email){status.textContent='Vérifie ton prénom et ton adresse.';return}
   send.disabled=true;$('edit').disabled=true;
   $('mailFirst').readOnly=$('mailAddress').readOnly=true;status.textContent='Envoi en cours…';
-  const {p,goal,pain,time,ready,when}=current;
+  const {p,goal,pain,time,barrier,when}=current;
   try{
-   const res=await fetch(reportURL,{method:'POST',credentials:'omit',headers:{'Content-Type':'text/plain'},referrerPolicy:'strict-origin',body:JSON.stringify({first,email,p,goal,pain,time,ready,when}),signal:AbortSignal.timeout(14000)});
+   const res=await fetch(reportURL,{method:'POST',credentials:'omit',headers:{'Content-Type':'text/plain'},referrerPolicy:'strict-origin',body:JSON.stringify({first,email,p,goal,pain,time,barrier,when}),signal:AbortSignal.timeout(14000)});
    if(res.status===201){
     const data=await res.json();
     if(current===a&&$('mailSend')===send&&complete){
@@ -474,7 +475,7 @@ function payloadForContact(c,wa){
   a:[projectText(),pain[a.pain],timing[a.when],String(a.goal)],
   details:[
    'Disponibilité hebdomadaire · '+avail[a.time],
-   [a.note.trim(),'Implication · '+openness[a.ready]].filter(Boolean).join('\n'),
+   [a.note.trim(),'Frein · '+barriers[a.barrier]].filter(Boolean).join('\n'),
    [submission.opened?'WhatsApp demandé':'',submission.calendar?'Calendly demandé · 45 min':''].filter(Boolean).join(' · '),
    outcome().direct?'Orientation proposée · Rendez-vous':'Orientation proposée · Discussion'
   ]
