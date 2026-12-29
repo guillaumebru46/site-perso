@@ -247,7 +247,7 @@ function start(fromCalc){
 }
 function reset(){
  cancelNext();a=blank();step=0;contact={};complete=inProgress=remembered=false;exampleContext=null;
- submission=null;forgetStored();rateTyped=rateChosen=false;$('amount').value='500';$('rate').value='16';$('salary').value='';$('weekly').value='35';changeMode('rate');rateChosen=false;
+ submission=null;emailDraft=null;forgetStored();rateTyped=rateChosen=false;$('amount').value='500';$('rate').value='16';$('salary').value='';$('weekly').value='35';changeMode('rate');rateChosen=false;
  $('report').innerHTML=$('deep').innerHTML=$('actions').innerHTML=$('qBody').innerHTML=$('dialogBody').innerHTML=$('sideNote').innerHTML='';
  refreshLabels()
 }
@@ -348,6 +348,10 @@ function result(){
  row('Ton projet',summary+(a.p.length>1?' + '+(a.p.length-1)+' autre'+(a.p.length>2?'s':''):''))+
  row('Par semaine',weekly)+row('Pour démarrer',timing[a.when])+
  '<p class="fine">Ces montants illustrent ton objectif. Aucun revenu n’est garanti.</p>';
+ if(!a.sample){
+  $('report').innerHTML+='<button type="button" id="emailCopy" hidden class="cta outline">Recevoir mon bilan par e-mail</button>';
+  showEmailOption();
+ }
  $('deep').innerHTML=row(a.p.length>1?'Tes projets':'Ton projet',projectText())+row('Ce que tu veux éviter',pain[a.pain]+(a.note.trim()?' · '+a.note.trim():''))+
  row('Ton temps',avail[a.time]+[' par semaine',' par semaine, soit environ 9 à 22 h par mois',' par semaine, soit environ 22 à 43 h par mois',' par semaine, soit plus de 43 h par mois',''][a.time])+
  row('Ton approche',openness[a.ready])+reportHours(a.goal,a.comparison)+
@@ -408,11 +412,54 @@ function preparedMessage(name){
 const bookingURL='https://calendly.com/guillaume-bru/cae';
 const draftURL='https://guillaume-bru-mon-projet.guillaume-bru46.chatgpt.site/draft';
 const whatsappURL='https://wa.me/33670026814?text=';
+let emailDraft=null;
+const reportURL=draftURL.replace('/draft','/report');
+async function showEmailOption(){
+ const button=$('emailCopy');
+ if(!button||a.sample)return;
+ try{
+  const res=await fetch(reportURL,{credentials:'omit',referrerPolicy:'strict-origin'});
+  if(res.ok&&(await res.json()).enabled){
+   button.hidden=false;
+   button.onclick=offerReport;
+  }
+ }catch{} // Le bilan reste consultable hors ligne.
+}
+function offerReport(){
+ const current=a;
+ panel('Garde une copie <em>de ton bilan.</em>',
+ '<p class="helper">Tu recevras ton objectif, tes six réponses et une piste pour avancer. Ton salaire, ton taux horaire et tes précisions libres restent sur cet appareil.</p>'+
+ '<form id="mailForm"><label class="field">Prénom<input id="mailFirst" required maxlength="45" autocomplete="given-name"></label>'+
+ '<label class="field">Adresse e-mail<input id="mailAddress" type="email" required autocomplete="email" maxlength="254"></label>'+
+ '<p class="fine">Guillaume enregistre ton prénom, ton adresse et tes choix pour gérer ta demande. Brevo envoie ton bilan. Aucun abonnement ni rappel automatique.</p>'+
+ '<p id="mailStatus" role="status" class="helper"></p><button id="mailSend" class="cta dark">Recevoir mon bilan</button><button type="button" class="link" id="exit">Revenir à mon bilan</button></form>');
+ const send=$('mailSend'),status=$('mailStatus');
+ $('mailForm').onsubmit=async e=>{
+  e.preventDefault();if(send.disabled)return;
+  const first=$('mailFirst').value.trim(),email=$('mailAddress').value.trim();
+  if(!first||!email){status.textContent='Vérifie ton prénom et ton adresse.';return}
+  send.disabled=true;status.textContent='Envoi en cours…';
+  const {p,goal,pain,time,ready,when}=current;
+  try{
+   const res=await fetch(reportURL,{method:'POST',credentials:'omit',headers:{'Content-Type':'text/plain'},referrerPolicy:'strict-origin',body:JSON.stringify({first,email,p,goal,pain,time,ready,when}),signal:AbortSignal.timeout(14000)});
+   if(res.status===201){
+    const data=await res.json();
+    if(current===a&&data.id)emailDraft={id:data.id,first};
+    status.textContent='Envoi accepté. Pense à vérifier tes courriers indésirables.';
+    send.hidden=true;return
+   }
+   status.textContent=res.status===400?'Vérifie ton prénom et ton adresse e-mail.':res.status===429?'Limite d’envoi atteinte. Vérifie ta boîte mail avant de réessayer plus tard.':'Envoi indisponible. Tu peux toujours consulter ou imprimer ton bilan.';
+  }catch{status.textContent='Envoi non confirmé. Vérifie ta boîte mail avant de réessayer.'}
+  send.disabled=false;
+ };
+}
 let submission=null;
 function payloadForContact(c,wa){
  const identity=[c.first,c.last,c.tel.replace(/[ ().-]/g,'')].join('\n');
  if(!submission||submission.identity!==identity){
-  submission={identity,id:crypto.randomUUID(),rev:0,opened:false,calendar:false}
+  const same=emailDraft&&emailDraft.first===c.first;
+  submission={identity,id:same?emailDraft.id:crypto.randomUUID(),rev:same?1:0,opened:false,calendar:false};
+  emailDraft=null;
  }
  if(wa)submission.opened=true;
  else submission.calendar=true;
@@ -489,6 +536,7 @@ function beginContact(c){
  (wa?'<label class="field">Ton message WhatsApp <small>(modifiable)</small><textarea class="text msg" id="message" rows="5" required maxlength="1600"></textarea></label>':'')+
  '<label class="allow"><input type="checkbox" id="opt"><span>J’autorise Guillaume à me recontacter sur WhatsApp à propos de ce projet. <small>Facultatif.</small></span></label>'+
  '<button class="cta dark" id="send" type="submit">'+(wa?svg('chat')+'Continuer sur WhatsApp':'Voir les créneaux sur Calendly')+'</button><button type="button" class="link" id="exit">Garder uniquement mon bilan</button></form>');
+ if(emailDraft)$('first').value=emailDraft.first;
  let edited=false;
  const fitMessage=()=>{const el=$('message');el.style.height='auto';el.style.height=Math.min(250,el.scrollHeight+3)+'px'};
  const sync=()=>{if(wa&&!edited){$('message').value=preparedMessage($('first').value.trim());fitMessage()}};
