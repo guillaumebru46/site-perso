@@ -444,6 +444,7 @@ function offerReport(){
     const data=await res.json();
     if(current===a&&$('mailSend')===send&&complete){
      emailDraft={id:data.id||null,first};
+     if(!a.sample && data.id)bilanValidated();
      if(mode==='results')confirmation();
     }
     return
@@ -688,3 +689,60 @@ vlog.addEventListener('click',e=>{
 });
 $('vlogStart').onclick=()=>{dismissVlog();start(false)};
 initPage();
+
+// Publicité facultative. Aucun appel Meta avant accord.
+function setupBilanAds(){
+ const panel=$('gbPrivacy'), open=$('gbChoices'), id='1515897514015093', key='gb.ads.v1';
+ if(!panel||!open)return ()=>{};
+ let allowed=false, sent=false, expires=0;
+ function enable(){
+  if(allowed)return;
+  allowed=true;
+  if(!window.fbq){
+   const q=window.fbq=function(){q.callMethod?q.callMethod.apply(q,arguments):q.queue.push(arguments)};
+   if(!window._fbq)window._fbq=q;
+   q.push=q;q.loaded=true;q.version='2.0';q.queue=[];
+   const s=document.createElement('script');
+   s.async=true;s.src='https://connect.facebook.net/en_US/fbevents.js';
+   document.head.appendChild(s);
+  }
+  window.fbq('consent','grant');
+  window.fbq('set','autoConfig',false,id);
+  window.fbq('init',id);
+  window.fbq('trackSingle',id,'PageView');
+ }
+ function choose(ok){
+  expires=Date.now()+15552000000;
+  try{localStorage.setItem(key,JSON.stringify({ok,expires}))}catch{}
+  panel.hidden=true;
+  if(ok){enable();return}
+  if(allowed&&window.fbq)window.fbq('consent','revoke');
+  allowed=false;
+  for(const k of ['_fbp','_fbc'])for(const domain of ['','; Domain=guillaumebru.com']){
+   document.cookie=k+'=; Max-Age=0; Path=/; Secure'+domain;
+  }
+ }
+ open.onclick=()=>{panel.hidden=false;$('gbNo').focus()};
+ $('gbNo').onclick=()=>choose(false);
+ $('gbYes').onclick=()=>choose(true);
+ let saved;
+ try{saved=JSON.parse(localStorage.getItem(key))}catch{}
+ if(saved&&saved.expires>Date.now()&&typeof saved.ok==='boolean'){
+  expires=saved.expires;
+  if(saved.ok)enable();
+ }else panel.hidden=false;
+ window.addEventListener('storage',e=>{
+  if((e.key===key||e.key===null)&&allowed){
+   allowed=false;
+   if(window.fbq)window.fbq('consent','revoke');
+  }
+ });
+ return ()=>{
+  if(allowed&&!sent&&Date.now()<expires&&window.fbq){
+   sent=true;
+   try{window.fbq('trackSingle',id,'Lead')}catch{}
+  }
+ };
+}
+let bilanValidated=()=>{};
+try{bilanValidated=setupBilanAds()}catch{}
