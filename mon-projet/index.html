@@ -15,7 +15,7 @@
 <meta property="og:image" content="https://guillaumebru.com/assets/og-card.jpg?v=2">
 <meta property="og:image:alt" content="Guillaume Bru, entrepreneur dans le voyage">
 <meta name="twitter:card" content="summary_large_image">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; form-action 'none'; base-uri 'none'; connect-src https://guillaume-bru-mon-projet.guillaume-bru46.chatgpt.site/draft https://guillaume-bru-mon-projet.guillaume-bru46.chatgpt.site/report; frame-src https://www.youtube-nocookie.com https://calendly.com">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://connect.facebook.net; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: https://www.facebook.com/tr/; form-action 'none'; base-uri 'none'; connect-src https://www.facebook.com/tr/ https://connect.facebook.net https://guillaume-bru-mon-projet.guillaume-bru46.chatgpt.site/draft https://guillaume-bru-mon-projet.guillaume-bru46.chatgpt.site/report; frame-src https://www.youtube-nocookie.com https://calendly.com">
 <title>Complément de revenu sans quitter ton emploi | Guillaume Bru</title>
 <link rel="icon" href="/mon-projet/monogramme-gb.svg">
 <link rel="stylesheet" href="/mon-projet/bilan-v4.css">
@@ -206,6 +206,7 @@
 </div></section>
 <footer><div class="wrap">
  <div class="bottom"><div class="brand"><img src="/mon-projet/monogramme-gb.svg" alt="">Guillaume Bru</div><button class="link" id="demo">Voir un exemple de bilan</button><a href="#debut">Haut de page</a></div>
+ <button class="link" id="gbChoices" type="button">Gérer les cookies publicitaires</button>
  <details><summary>À propos de tes réponses</summary>
   <p>Ton bilan personnalisé est envoyé uniquement par e-mail. Si ton navigateur le permet, tes choix et ton objectif peuvent être restaurés dans cet onglet pendant 30 minutes. Ton salaire, ton taux horaire, tes précisions écrites et tes coordonnées restent hors de ce brouillon.</p>
   <p>Pour t’envoyer ton bilan, Guillaume conserve ton prénom, ton adresse et les réponses que tu as sélectionnées dans sa base de suivi, dans Notion et dans la liste « Bilan personnalisé » de Brevo. Tes précisions libres sont exclues de cet envoi. Cette demande ne vaut pas accord pour être recontacté.</p>
@@ -263,5 +264,17 @@
  </div>
  <button id="filmStart" class="cta">Faire mon bilan personnalisé</button>
 </dialog>
-<script src="/mon-projet/bilan-v4.js?v=bilan-brevo"></script>
+<style>
+#gbPrivacy{position:fixed;z-index:10000;bottom:max(12px,env(safe-area-inset-bottom));left:12px;width:min(410px,calc(100vw - 24px));box-sizing:border-box;padding:16px;background:#171717;color:#fff;border:1px solid #c9ab72;border-radius:16px;box-shadow:0 6px 28px #0005;font:14px/1.45 system-ui,sans-serif;max-height:55vh;overflow:auto}
+#gbPrivacy[hidden]{display:none}
+#gbPrivacy a{color:#f1d599;text-decoration:underline}
+#gbPrivacy div{display:flex;gap:10px;margin-top:12px}
+#gbPrivacy button{flex:1;background:#f1d599;color:#171717;border:0;border-radius:22px;min-height:44px;font:600 14px system-ui;cursor:pointer}
+</style>
+<aside id="gbPrivacy" aria-label="Choix des cookies publicitaires" hidden>
+<strong>Mesure des publicités</strong><br>
+Avec ton accord, Guillaume Bru utilise le Pixel Meta pour mesurer et optimiser ses publicités. Meta peut déposer des cookies et recevoir ton adresse IP, des identifiants, l’URL, ta visite et la validation du bilan. Le bilan reste accessible si tu refuses. Choix modifiable en bas de page pendant 180 jours. <a href="https://www.facebook.com/privacy/policy/" target="_blank" rel="noopener noreferrer">Confidentialité Meta</a>
+<div><button id="gbNo" type="button">Refuser</button><button id="gbYes" type="button">Accepter</button></div>
+</aside>
+<script src="/mon-projet/bilan-v4.js?v=bilan-meta1"></script>
 </body></html>
